@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinSafe — Trouvez Votre Produit Parfait</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Spectral:wght@200;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-petal: #FFE5EC;
+            --rose-blush: #FFB3C6;
+            --rose-deep: #FF8FA3;
+            --rose-intense: #C9184A;
+            --rose-dark: #800F2F;
+            --cream: #FFF8F0;
+            --shadow: rgba(201, 24, 74, 0.12);
+            --glow: rgba(255, 179, 198, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Spectral', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--rose-petal) 100%);
+            color: var(--rose-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 143, 163, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 0 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-align: center;
+            background: linear-gradient(135deg, var(--rose-intense) 0%, var(--rose-deep) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--rose-dark);
+            opacity: 0.7;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 200;
+        }
+
+        /* Main content */
+        main {
+            padding: 4rem 0;
+            animation: fadeInUp 1s ease-out 0.3s backwards;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--rose-intense);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--rose-dark);
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 
+                0 20px 60px var(--shadow),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 179, 198, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.8s ease-out 0.5s backwards;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rose-blush), var(--rose-deep), var(--rose-intense));
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            animation: slideInLeft 0.6s ease-out backwards;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+
+        label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--rose-intense);
+            letter-spacing: 0.02em;
+        }
+
+        select {
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            font-family: 'Spectral', serif;
+            border: 2px solid var(--rose-blush);
+            border-radius: 15px;
+            background: white;
+            color: var(--rose-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8FA3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.5rem;
+            padding-right: 3rem;
+        }
+
+        select:hover {
+            border-color: var(--rose-deep);
+            box-shadow: 0 4px 20px rgba(255, 143, 163, 0.2);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--rose-intense);
+            box-shadow: 0 0 0 4px var(--glow);
+        }
+
+        option {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            padding: 1.5rem 3rem;
+            font-size: 1.2rem;
+            font-family: 'Spectral', serif;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, var(--rose-intense) 0%, var(--rose-deep) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(201, 24, 74, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease-out 0.8s backwards;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 24, 74, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Result Display */
+        .result {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(255, 229, 236, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%);
+            border-radius: 20px;
+            border-left: 5px solid var(--rose-intense);
+            font-size: 1.3rem;
+            text-align: center;
+            animation: slideInUp 0.5s ease-out;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .result:empty {
+            display: none;
+        }
+
+        /* Decorative Elements */
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .decoration-1 {
+            top: 15%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, var(--rose-blush) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .decoration-2 {
+            bottom: 20%;
+            right: 8%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--rose-deep) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: pulse 5s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .form-card {
+                padding: 2.5rem 1.5rem;
+                border-radius: 20px;
+            }
+
+            select {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .submit-btn {
+                padding: 1.2rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading State */
+        .submit-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .heart-logo {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .heart-logo svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 8px rgba(201, 24, 74, 0.3));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10% { transform: scale(1.1); }
+            20% { transform: scale(1); }
+            30% { transform: scale(1.15); }
+            40% { transform: scale(1); }
+        }
+
+        .copyright-text {
+            font-family: 'Spectral', serif;
+            font-size: 1rem;
+            color: var(--rose-dark);
+            opacity: 0.8;
+            letter-spacing: 0.05em;
+        }
+
+        .creator-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, var(--rose-intense) 0%, var(--rose-deep) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: var(--rose-intense);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--rose-dark);
+            opacity: 0.7;
+            margin-bottom: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 179, 198, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--rose-blush), var(--rose-deep));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(201, 24, 74, 0.2);
+            border-color: var(--rose-blush);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--rose-petal) 0%, rgba(255, 255, 255, 0.8) 100%);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, var(--rose-blush) 0%, var(--rose-petal) 100%);
+        }
+
+        .feature-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .feature-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--rose-intense);
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--rose-dark);
+            opacity: 0.8;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 229, 236, 0.3) 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 30px rgba(201, 24, 74, 0.1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(201, 24, 74, 0.25);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-placeholder {
+            transform: scale(1.1);
+        }
+
+        .product-placeholder svg {
+            width: 80px;
+            height: 80px;
+            opacity: 0.6;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--rose-intense);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .product-badge.premium {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+        }
+
+        .product-badge.affordable {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .product-badge.trusted {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+
+        .product-badge.derma {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+            color: white;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: left;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--rose-intense);
+            margin-bottom: 0.25rem;
+        }
+
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--rose-dark);
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: var(--rose-dark);
+            opacity: 0.8;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .feature-tag {
+            background: var(--rose-petal);
+            color: var(--rose-intense);
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border: 1px solid var(--rose-blush);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .feature-tag {
+            background: var(--rose-blush);
+            transform: translateY(-2px);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid rgba(255, 179, 198, 0.2);
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 1rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .rating-text {
+            font-size: 0.85rem;
+            color: var(--rose-dark);
+            opacity: 0.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 5rem 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 179, 198, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            border-color: var(--rose-blush);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--rose-intense) 0%, var(--rose-deep) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--rose-dark);
+            opacity: 0.8;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1"></div>
+    <div class="decoration decoration-2"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="logo">SkinSafe</h1>
+            <p class="tagline">Intelligence Beauté</p>
+        </header>
+
+        <main>
+            <section class="hero-section">
+                <h2 class="hero-title">Découvrez le produit parfait pour votre peau</h2>
+                <p class="hero-description">
+                    Grâce à notre intelligence artificielle avancée, trouvez la catégorie de produit idéale 
+                    adaptée à votre marque préférée et à vos besoins spécifiques. Une beauté personnalisée, scientifiquement validée.
+                </p>
+            </section>
+
+            <div class="form-card">
+                <form method="POST" action="/" id="skincare-form">
+                    <div class="form-group">
+                        <label for="brand">Votre Marque Préférée</label>
+                        <select id="brand" name="brand" required>
+                            <option value="">Sélectionnez une marque...</option>
+                            <option value="CeraVe">CeraVe</option>
+                            <option value="La Roche-Posay">La Roche-Posay</option>
+                            <option value="Neutrogena">Neutrogena</option>
+                            <option value="The Ordinary">The Ordinary</option>
+                            <option value="Cetaphil">Cetaphil</option>
+                            <option value="Garnier">Garnier</option>
+                            <option value="L'Oréal Paris">L'Oréal Paris</option>
+                            <option value="Nivea">Nivea</option>
+                            <option value="Eucerin">Eucerin</option>
+                            <option value="Vichy">Vichy</option>
+                            <option value="Bioderma">Bioderma</option>
+                            <option value="Avène">Avène</option>
+                            <option value="Paula's Choice">Paula's Choice</option>
+                            <option value="Drunk Elephant">Drunk Elephant</option>
+                            <option value="Sunday Riley">Sunday Riley</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="usage">Type d'Utilisation</label>
+                        <select id="usage" name="usage" required>
+                            <option value="">Sélectionnez un type d'utilisation...</option>
+                            <option value="Face">Visage</option>
+                            <option value="Body">Corps</option>
+                            <option value="Eyes">Yeux</option>
+                            <option value="Lips">Lèvres</option>
+                            <option value="Hands">Mains</option>
+                            <option value="Feet">Pieds</option>
+                            <option value="Hair">Cheveux</option>
+                            <option value="Nails">Ongles</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Découvrir Mon Produit</span>
+                    </button>
+                </form>
+
+                {% if result %}
+                <div class="result">{{ result }}</div>
+                {% endif %}
+            </div>
+        </main>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <h2 class="section-title">Pourquoi Choisir SkinSafe ?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" 
+                                  stroke="url(#iconGradient1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="iconGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Intelligence Artificielle</h3>
+                    <p class="feature-description">Notre IA analyse plus de 50 000 produits pour vous recommander la catégorie parfaite adaptée à vos besoins.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" 
+                                  stroke="url(#iconGradient2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="iconGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Recommandations Personnalisées</h3>
+                    <p class="feature-description">Chaque suggestion est unique et basée sur votre marque préférée et votre type d'utilisation spécifique.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z" 
+                                  stroke="url(#iconGradient3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="iconGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Résultats Instantanés</h3>
+                    <p class="feature-description">Obtenez vos recommandations en quelques secondes grâce à notre technologie de pointe.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" 
+                                  stroke="url(#iconGradient4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="iconGradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Base de Données Complète</h3>
+                    <p class="feature-description">Accédez à une bibliothèque exhaustive des meilleures marques de skincare du marché.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Showcase -->
+        <section class="products-section">
+            <h2 class="section-title">Nos Marques Partenaires</h2>
+            <p class="section-subtitle">Découvrez les marques de confiance qui prennent soin de votre peau</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #FFE5EC 0%, #FFB3C6 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke="#C9184A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge">Dermatologique</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">CeraVe</h4>
+                        <p class="product-category">Soins Quotidiens • USA</p>
+                        <p class="product-desc">Marque recommandée par les dermatologues, développée avec des céramides essentielles pour restaurer et maintenir la barrière protectrice de la peau.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Céramides</span>
+                            <span class="feature-tag">Hypoallergénique</span>
+                            <span class="feature-tag">Sans Parfum</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating-text">4.8/5 (12.5k avis)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #FF8FA3 0%, #C9184A 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge premium">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">La Roche-Posay</h4>
+                        <p class="product-category">Expertise Dermatologique • France</p>
+                        <p class="product-desc">Laboratoire dermatologique français, formulé avec l'eau thermale de La Roche-Posay aux propriétés apaisantes et antioxydantes reconnues.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Eau Thermale</span>
+                            <span class="feature-tag">Peaux Sensibles</span>
+                            <span class="feature-tag">Testé Cliniquement</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating-text">4.9/5 (18.2k avis)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #FFB3C6 0%, #FF8FA3 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="#C9184A" stroke-width="2"/>
+                                <path d="M12 6v6l4 2" stroke="#C9184A" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge affordable">Accessible</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">The Ordinary</h4>
+                        <p class="product-category">Formules Cliniques • Canada</p>
+                        <p class="product-desc">Intégrité clinique à prix abordable. Formules ciblées avec des concentrations élevées d'ingrédients actifs pour des résultats visibles.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Actifs Purs</span>
+                            <span class="feature-tag">Transparent</span>
+                            <span class="feature-tag">Vegan</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span class="rating-text">4.6/5 (25.1k avis)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #FFF8F0 0%, #FFE5EC 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="#C9184A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge trusted">Confiance</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Neutrogena</h4>
+                        <p class="product-category">Solutions Complètes • USA</p>
+                        <p class="product-desc">Plus de 90 ans d'expertise en soins de la peau. Formules dermatologiquement testées pour tous les types de peau, du nettoyage à l'hydratation.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Formule Douce</span>
+                            <span class="feature-tag">Non Comédogène</span>
+                            <span class="feature-tag">Tout Type de Peau</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★☆</div>
+                            <span class="rating-text">4.5/5 (32.8k avis)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #C9184A 0%, #800F2F 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge premium">Premium</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Vichy</h4>
+                        <p class="product-category">Beauté & Santé • France</p>
+                        <p class="product-desc">L'alliance unique de l'Eau Volcanique de Vichy et de formules haute tolérance pour renforcer, protéger et révéler l'éclat naturel de votre peau.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Eau Volcanique</span>
+                            <span class="feature-tag">Minéraux</span>
+                            <span class="feature-tag">Anti-Âge</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating-text">4.7/5 (15.6k avis)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-placeholder" style="background: linear-gradient(135deg, #FFE5EC 0%, #FF8FA3 100%);">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 14l9-5-9-5-9 5 9 5z" stroke="#C9184A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" stroke="#C9184A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="product-badge derma">Dermo</div>
+                    </div>
+                    <div class="product-info">
+                        <h4 class="product-name">Bioderma</h4>
+                        <p class="product-category">Biologie Cutanée • France</p>
+                        <p class="product-desc">Pionnière de l'écobiologie, Bioderma respecte la biologie naturelle de la peau et favorise son équilibre pour une beauté saine et durable.</p>
+                        <div class="product-features">
+                            <span class="feature-tag">Écobiologie</span>
+                            <span class="feature-tag">Haute Tolérance</span>
+                            <span class="feature-tag">Sans Parabènes</span>
+                        </div>
+                        <div class="product-rating">
+                            <div class="stars">★★★★★</div>
+                            <span class="rating-text">4.8/5 (21.3k avis)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Produits Analysés</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">200+</div>
+                    <div class="stat-label">Marques Disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Précision IA</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponibilité</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="heart-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" 
+                              fill="url(#heartGradient)" 
+                              stroke="url(#heartGradient)" 
+                              stroke-width="2" 
+                              stroke-linecap="round" 
+                              stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <p class="copyright-text">
+                    © 2025 — Créé avec passion par <span class="creator-name">Melissa Remila</span>
+                </p>
+                <div class="heart-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" 
+                              fill="url(#heartGradient2)" 
+                              stroke="url(#heartGradient2)" 
+                              stroke-width="2" 
+                              stroke-linecap="round" 
+                              stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="heartGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#C9184A;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FF8FA3;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission animation
+        const form = document.getElementById('skincare-form');
+        const submitBtn = form.querySelector('.submit-btn');
+        
+        form.addEventListener('submit', function(e) {
+            submitBtn.classList.add('loading');
+            submitBtn.querySelector('span').textContent = 'Analyse en cours...';
+        });
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Entrance animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.feature-card, .product-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Stagger animation for cards
+        document.querySelectorAll('.features-grid .feature-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        document.querySelectorAll('.products-grid .product-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        document.querySelectorAll('.stats-grid .stat-card').forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        // Animate numbers in stats
+        const animateNumber = (element, target) => {
+            const duration = 2000;
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    const text = number.textContent;
+                    const value = parseInt(text.replace(/\D/g, ''));
+                    
+                    if (value && !number.classList.contains('animated')) {
+                        number.classList.add('animated');
+                        number.textContent = '0';
+                        setTimeout(() => {
+                            animateNumber(number, value);
+                            setTimeout(() => {
+                                number.textContent = text;
+                            }, 2000);
+                        }, 300);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+
+        // Subtle parallax effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const decorations = document.querySelectorAll('.decoration');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            decorations.forEach((decoration, index) => {
+                const speed = (index + 1) * 20;
+                const xOffset = (x - 0.5) * speed;
+                const yOffset = (y - 0.5) * speed;
+                decoration.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

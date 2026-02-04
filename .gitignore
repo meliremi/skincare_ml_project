@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+
+# Jupyter
+.ipynb_checkpoints
+
+# Dossier de données
+data/
+
+# Dossier models et modèles volumineux
+models/model/saved_model/
+*.pkl
+
+# IDE files
+.vscode/
