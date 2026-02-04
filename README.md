@@ -1,10 +1,10 @@
-# Skincare ML Project 🧴
+# Skincare ML Project 
 
 Ce projet est un système de prédiction de catégorie de produits de soin de la peau à partir de la **marque** et du **type d'usage**. Il inclut la partie **Machine Learning** avec plusieurs modèles testés, et une **application Flask** pour l’inférence via une interface web.
 
 ---
 
-## 📂 Structure du projet
+##  Structure du projet
 
 skincare_ml_project/
 │
@@ -23,7 +23,7 @@ skincare_ml_project/
 
 ---
 
-## 🧠 Machine Learning
+##  Machine Learning
 
 - **Modèles testés** : Logistic Regression, K-Nearest Neighbors, Decision Tree, Random Forest  
 - **Meilleur modèle** : Random Forest  
@@ -33,7 +33,7 @@ skincare_ml_project/
 
 ```bash
 python model/inference.py
-🌐 Application Flask
+ Application Flask
 
 L’application web permet de prédire la catégorie d’un produit via un formulaire simple.
 
@@ -45,7 +45,7 @@ Affichage : Catégorie prédite
 
 Pour lancer l’application :
 python app.py
-⚡ Installation
+ Installation
 
 Cloner le repo :
 
@@ -58,7 +58,7 @@ Installer les dépendances Python nécessaires (Flask, scikit-learn, numpy, jobl
 Lancer l’application Flask :
 
 python app.py
-📦 Fichiers importants
+ Fichiers importants
 
 model/saved_model/best_model.pkl : modèle entraîné
 
@@ -70,7 +70,7 @@ model/saved_model/le_category.pkl : encoder catégorie
 
 model/saved_model/scaler.pkl : StandardScaler pour les features
 
-🔧 Notes
+ Notes
 
 Les types d’usage et les marques doivent correspondre à ceux rencontrés lors de l’entraînement.
 
